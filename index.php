@@ -27,11 +27,47 @@
     </section>
 
     <!-- USLUGE I CJENIK -->
+    <?php
+    $cijenaPoRacunalu = 12.0; 
+    $popustPostotak = 10;    
+    $pragZaPopust = 20;      
+    ?>
     <section id="services">
         <div class="section-title">
             <h2>Naše Usluge</h2>
             <p>Sveobuhvatna rješenja informacijske sigurnosti prilagođena vašim potrebama</p>
         </div>
+
+        <div class="pricing-container" style="margin-top: 2rem;">
+    <h3>Mjesečno održavanje računala</h3>
+    <table class="odrzavanje-tablica">
+        <thead>
+            <tr>
+                <th>Broj računala</th>
+                <th>Mjesečno</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php for ($brojRacunala = 5; $brojRacunala <= 50; $brojRacunala += 5): ?>
+                <?php
+                $ukupanIznos = $brojRacunala * $cijenaPoRacunalu;
+                $imaPopust = ($brojRacunala >= $pragZaPopust);
+
+                if ($imaPopust) {
+                    $ukupanIznos = $ukupanIznos * (1 - $popustPostotak / 100);
+                }
+
+                $ispisIznosa = number_format($ukupanIznos, 2, ',', '.') . ' €';
+                $klasaReda = $imaPopust ? ' class="popust-aktivan"' : '';
+                ?>
+                <tr<?= $klasaReda ?>>
+                    <td><?= $brojRacunala ?></td>
+                    <td><?= $ispisIznosa ?></td>
+                </tr>
+            <?php endfor; ?>
+        </tbody>
+    </table>
+</div>
 
         <div class="services-grid">
             <div class="service-card">

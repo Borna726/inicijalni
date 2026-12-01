@@ -1,4 +1,18 @@
-<!-- TSD-4RT | BZ | 13.10.2026. -->
+<?php
+$dan = (int) date("N"); 
+$sat = (int) date("G"); 
+
+if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
+    $poruka = "Otvoreno - radimo do 16:00";
+    $klasa = "status-otvoreno";
+} elseif ($dan === 6 && $sat >= 9 && $sat < 13) {
+    $poruka = "Otvoreno - radimo do 13:00";
+    $klasa = "status-otvoreno";
+} else {
+    $poruka = "Zatvoreno";
+    $klasa = "status-zatvoreno";
+}
+?>
 <form action="https://formspree.io/f/xoejnoob" method="POST">
   <label for="newsletter-email">Prijava na newsletter</label>
   <input id="newsletter-email" type="email" name="email" required
@@ -43,5 +57,23 @@
         <div class="footer-bottom">
             <p>&copy; 2026 CyberGuard Solutions. Sva prava pridržana.</p>
             <p>Dizajnirano za maksimalnu sigurnost i povjerenje.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Radno vrijeme</h4>
+            <table class="radno-vrijeme-tablica">
+                <tr>
+                    <td>Pon – Pet</td>
+                    <td>08:00 – 16:00</td>
+                </tr>
+                <tr>
+                    <td>Subota</td>
+                    <td>09:00 – 13:00</td>
+                </tr>
+                <tr>
+                    <td>Nedjelja</td>
+                    <td>Zatvoreno</td>
+                </tr>
+            </table>
+            <p class="<?= $klasa ?>"><?= $poruka ?></p>
         </div>
     </footer>
